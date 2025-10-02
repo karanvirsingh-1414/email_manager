@@ -2,8 +2,16 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/emaildb?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
     username: root
-    password: Khushleen@21
+    password: 
     driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.MySQLDialect
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
 
 server:
   port: 8081

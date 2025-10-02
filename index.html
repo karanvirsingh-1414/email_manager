@@ -36,6 +36,9 @@
                     <button class="btn btn-success" onclick="showUserForm()">
                         <i class="fas fa-plus"></i> Create New User
                     </button>
+                    <button class="btn btn-danger" onclick="clearAllData()" title="Clear all saved data">
+                        <i class="fas fa-trash-alt"></i> Clear All Data
+                    </button>
                 </div>
             </div>
         </div>
@@ -126,34 +129,48 @@
                     </button>
                 </div>
                 
-                <!-- Search and Filter -->
+                <!-- Advanced Search and Filter -->
                 <div class="search-container">
                     <div class="search-filters">
-                        <input type="text" id="emailSearch" placeholder="Search emails..." class="search-input">
-                        <select id="categoryFilter" class="filter-select">
-                            <option value="">All Categories</option>
-                        </select>
-                        <select id="sentimentFilter" class="filter-select">
-                            <option value="">All Sentiments</option>
-                            <option value="POSITIVE">Positive</option>
-                            <option value="NEGATIVE">Negative</option>
-                            <option value="NEUTRAL">Neutral</option>
-                        </select>
-                        <button class="btn btn-secondary" onclick="searchEmails()">
-                            <i class="fas fa-search"></i> Search
-                        </button>
-                        <button class="btn btn-warning" onclick="searchEmailsBySubject()">
-                            <i class="fas fa-search"></i> Search by Subject
-                        </button>
-                        <button class="btn btn-primary" onclick="searchEmailsByKeywords()">
-                            <i class="fas fa-key"></i> Search by Keywords
-                        </button>
-                        <button class="btn btn-success" onclick="exportEmails()">
-                            <i class="fas fa-download"></i> Export
-                        </button>
-                        <button class="btn btn-info" onclick="showStandaloneReplyForm()">
-                            <i class="fas fa-magic"></i> Generate Reply
-                        </button>
+                        <div class="search-row">
+                            <input type="text" id="globalSearch" placeholder="Search emails (subject, sender, content)..." class="search-input global-search">
+                            <button class="btn btn-secondary" onclick="performGlobalSearch()">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                            <button class="btn btn-light" onclick="clearSearch()">
+                                <i class="fas fa-times"></i> Clear
+                            </button>
+                        </div>
+                        <div class="filter-row">
+                            <select id="categoryFilter" class="filter-select">
+                                <option value="">All Categories</option>
+                                <option value="WORK">Work</option>
+                                <option value="PERSONAL">Personal</option>
+                            </select>
+                            <select id="sentimentFilter" class="filter-select">
+                                <option value="">All Sentiments</option>
+                                <option value="POSITIVE">Positive</option>
+                                <option value="NEGATIVE">Negative</option>
+                                <option value="NEUTRAL">Neutral</option>
+                            </select>
+                            <select id="statusFilter" class="filter-select">
+                                <option value="">All Status</option>
+                                <option value="true">Archived</option>
+                                <option value="false">Active</option>
+                            </select>
+                            <button class="btn btn-primary" onclick="applyFilters()">
+                                <i class="fas fa-filter"></i> Apply Filters
+                            </button>
+                        </div>
+                        <div class="action-row">
+                            <button class="btn btn-success" onclick="exportEmails()">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                            <button class="btn btn-info" onclick="showStandaloneReplyForm()">
+                                <i class="fas fa-magic"></i> Generate Reply
+                            </button>
+                            <span class="search-results" id="searchResults"></span>
+                        </div>
                     </div>
                 </div>
 

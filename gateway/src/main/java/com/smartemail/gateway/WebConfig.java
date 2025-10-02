@@ -12,6 +12,7 @@ public class WebConfig {
     @Bean
     public CorsWebFilter corsWebFilter() {
         CorsConfiguration corsConfig = new CorsConfiguration();
+        corsConfig.addAllowedOrigin("http://localhost:8080"); // frontend origin
         corsConfig.addAllowedOrigin("http://localhost:3000"); // frontend origin
         corsConfig.addAllowedHeader("*");
         corsConfig.addAllowedMethod("*");
