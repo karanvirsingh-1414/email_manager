@@ -1,5 +1,5 @@
 // API Configuration
-const API_BASE_URL = 'http://localhost:8081/api';
+const API_BASE_URL = 'http://localhost:8085/api';
 
 // Global state
 let currentTab = 'users';
@@ -181,17 +181,18 @@ async function apiCall(endpoint, method = 'GET', data = null) {
             config.body = JSON.stringify(data);
         }
 
+        // Ensure endpoint starts with '/'
+        if (!endpoint.startsWith('/')) {
+            endpoint = '/' + endpoint;
+        }
+
         console.log(`Making API call: ${method} ${API_BASE_URL}${endpoint}`);
         console.log('Request config:', config);
 
         const response = await fetch(`${API_BASE_URL}${endpoint}`, config);
-        console.log('Response status:', response.status);
-        console.log('Response headers:', Object.fromEntries(response.headers.entries()));
-        
+
         if (!response.ok) {
-            const errorText = await response.text();
-            console.error(`API Error: ${response.status} - ${errorText}`);
-            throw new Error(`Server error: ${response.status} - ${errorText}`);
+            throw new Error(`HTTP error! Status: ${response.status}`);
         }
 
         const result = await response.json();
@@ -200,7 +201,7 @@ async function apiCall(endpoint, method = 'GET', data = null) {
         return result;
     } catch (error) {
         showLoading(false);
-        console.error('API Call Error:', error);
+        console.error('Fetch failed:', error.message);
         
         // Check if it's a network error
         if (error.name === 'TypeError' && error.message.includes('fetch')) {
@@ -208,7 +209,7 @@ async function apiCall(endpoint, method = 'GET', data = null) {
         } else if (error.message.includes('Failed to fetch')) {
             showToast('Connection failed: Please check if the API server is running on ' + API_BASE_URL, 'error');
         } else {
-        showToast('Error: ' + error.message, 'error');
+            showToast('Error: ' + error.message, 'error');
         }
         throw error;
     }

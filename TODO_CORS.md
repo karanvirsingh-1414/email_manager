@@ -1,0 +1,4 @@
+- [x] Update gateway WebConfig.java to specify exact allowed origins (e.g., "http://localhost:3000") instead of "*"
+- [x] Set allowCredentials(true) in gateway WebConfig.java
+- [x] Add configurable allowed origins in gateway application.yml
+- [ ] Test the changes with frontend calling gateway with credentials

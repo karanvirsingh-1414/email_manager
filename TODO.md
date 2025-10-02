@@ -1,0 +1,9 @@
+- [ ] Restructure to multi-module project
+- [ ] Create parent pom.xml with Spring Cloud BOM and modules
+- [ ] Move current app to email-service module
+- [ ] Create config-server module
+- [ ] Create gateway module
+- [ ] Add OpenFeign and Circuit Breaker to email-service
+- [ ] Update configurations for config server
+- [ ] Build the project
+- [ ] Run config-server, gateway, email-service in terminals
